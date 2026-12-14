@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zevikia Lab | Apps, websites and automation tools</title>
+<meta name="description" content="Zevikia Lab is a small software studio in Kolkata, India. We build mobile apps, websites and automation tools, and publish SpeakTrade Hub, an AI voice trade journal.">
+<style>
+  :root { --bg:#f6f7f4; --card:#ffffff; --ink:#16201c; --muted:#56635d; --line:#dfe4de; --accent:#1f6f5c; --accent-ink:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1512; --card:#161e1a; --ink:#e9efeb; --muted:#9aa8a1; --line:#26332d; --accent:#4fb89c; --accent-ink:#06140f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height:1.6; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .brand { font-weight:700; letter-spacing:.02em; font-size:1.1rem; }
+  nav a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:.95rem; }
+  nav a:hover { color:var(--accent); }
+  .hero { padding: 64px 0 40px; }
+  h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height:1.15; margin:0 0 14px; max-width: 18em; }
+  .lead { color:var(--muted); font-size:1.1rem; max-width: 38em; margin:0 0 24px; }
+  .btn { display:inline-block; background:var(--accent); color:var(--accent-ink); padding:11px 20px; border-radius:8px; text-decoration:none; font-weight:600; }
+  h2 { font-size:1.4rem; margin: 0 0 16px; }
+  section { padding: 34px 0; border-top: 1px solid var(--line); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; min-width:0; }
+  .card h3 { margin:0 0 6px; font-size:1.05rem; }
+  .card p { margin:0; color:var(--muted); font-size:.97rem; }
+  .product { display:grid; gap:10px; }
+  .tag { display:inline-block; font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-weight:700; }
+  ul.plain { padding-left: 1.1em; margin:8px 0 0; color:var(--muted); }
+  footer { border-top:1px solid var(--line); padding: 26px 0 40px; color:var(--muted); font-size:.92rem; }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Zevikia Lab</div>
+  <nav><a href="#work">What we do</a><a href="#product">SpeakTrade Hub</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Software built carefully, for people who work with numbers.</h1>
+    <p class="lead">Zevikia Lab is a small software studio in Kolkata, India. We build mobile apps, websites and automation tools, and we publish our own apps for traders.</p>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>
+
+  <section id="work">
+    <h2>What we do</h2>
+    <div class="grid">
+      <div class="card"><h3>Mobile apps</h3><p>Android apps built to your brief: planning, design, development and release on Google Play.</p></div>
+      <div class="card"><h3>Websites</h3><p>Clear, fast websites for small businesses and professionals, designed to read well on a phone.</p></div>
+      <div class="card"><h3>Automation tools</h3><p>Custom tools that save repeated manual work: alerts, reports, data handling and voice-driven features.</p></div>
+    </div>
+  </section>
+
+  <section id="product">
+    <h2>Our app</h2>
+    <div class="card product">
+      <span class="tag">Android app</span>
+      <h3 style="margin:0;font-size:1.3rem;">SpeakTrade Hub: AI Voice Trade Journal</h3>
+      <p style="margin:0;color:var(--muted);">Say your trade out loud and the app writes it into your journal. Your voice is understood on your own phone by an offline speech model, so recordings are never uploaded.</p>
+      <ul class="plain">
+        <li>Voice entry for trades and profit or loss</li>
+        <li>Several accounts with their own capital</li>
+        <li>Alarms for expiry and daily discipline reminders</li>
+        <li>Backup and restore to a file you control</li>
+      </ul>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:.93rem;">SpeakTrade Hub is a record-keeping tool. It does not give investment advice and does not place trades. <a href="/privacy/" style="color:var(--accent);">Read the Privacy Policy</a>.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p style="margin:0 0 6px;color:var(--muted);">For projects, support or questions about the app, write to us:</p>
+    <p style="margin:0;font-size:1.1rem;"><a href="mailto:support@zevikialab.com" style="color:var(--accent);">support@zevikialab.com</a></p>
+    <p style="margin:10px 0 0;color:var(--muted);">Zevikia Lab · Kolkata, West Bengal, India</p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>&copy; 2026 Zevikia Lab. All rights reserved.</span> &middot; <a href="/privacy/">Privacy Policy</a>
+</div></footer>
+</body>
+</html>
