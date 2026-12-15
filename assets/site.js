@@ -54,6 +54,46 @@
     window.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; glow.style.transform = 'translate(' + mx + 'px,' + my + 'px)'; }, { passive: true });
   }
 
+  /* ---------- theme colour picker ---------- */
+  var THEMES = [
+    ['Cyber',   '5,8,22',   '34,229,208', '59,130,255', '139,92,246', 0,    '#22e5d0'],
+    ['Ocean',   '4,12,26',  '80,200,255', '40,120,255', '30,200,200', 12,   '#50c8ff'],
+    ['Emerald', '4,18,13',  '52,235,140', '20,170,130', '40,120,220', -40,  '#34eb8c'],
+    ['Royal',   '12,6,26',  '200,130,255','130,90,255', '255,100,200', 60,  '#c882ff'],
+    ['Sunset',  '20,8,10',  '255,178,63', '255,92,138', '190,60,200',  150, '#ffb23f'],
+    ['Crimson', '22,6,10',  '255,110,110','255,70,90',  '255,160,60',  170, '#ff6e6e']
+  ];
+  var TH = { dot:'rgba(140,220,255,.8)', a:'34,229,208', b:'90,160,255' };
+  function applyTheme(i) {
+    var t = THEMES[i] || THEMES[0], r = document.documentElement.style;
+    r.setProperty('--bg-rgb', t[1]); r.setProperty('--a-rgb', t[2]); r.setProperty('--b-rgb', t[3]); r.setProperty('--v-rgb', t[4]); r.setProperty('--hue', t[5] + 'deg');
+    TH.dot = 'rgba(' + t[2] + ',.85)'; TH.a = t[2]; TH.b = t[3];
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', 'rgb(' + t[1] + ')');
+    var bs = document.querySelectorAll('.themer .sw'); for (var k = 0; k < bs.length; k++) bs[k].setAttribute('aria-pressed', k === i ? 'true' : 'false');
+    try { localStorage.setItem('zl_theme', String(i)); } catch (e) {}
+  }
+  (function () {
+    var box = document.createElement('div'); box.className = 'themer';
+    var html = '<div class="tpanel" role="group" aria-label="Theme colour"><div class="tl">Theme</div>';
+    THEMES.forEach(function (t, i) { html += '<button class="sw" type="button" aria-label="' + t[0] + ' theme" title="' + t[0] + '" aria-pressed="false" style="background:linear-gradient(135deg,' + t[6] + ',rgb(' + t[4] + '))"></button>'; });
+    html += '</div><button class="tbtn" type="button" aria-label="Change theme colour" title="Theme colour"></button>';
+    box.innerHTML = html; document.body.appendChild(box);
+    box.querySelector('.tbtn').addEventListener('click', function () { box.classList.toggle('open'); });
+    var sw = box.querySelectorAll('.sw'); for (var i = 0; i < sw.length; i++) (function (n) { sw[n].addEventListener('click', function () { applyTheme(n); }); })(i);
+    var s = 0; try { s = parseInt(localStorage.getItem('zl_theme') || '0', 10) || 0; } catch (e) {}
+    applyTheme(s);
+  })();
+
+  /* ---------- 3D wordmark follows the pointer ---------- */
+  var wm = $('.wordmark');
+  if (wm && fine && !reduce) {
+    window.addEventListener('mousemove', function (e) {
+      var x = (e.clientX / window.innerWidth - .5), y = (e.clientY / window.innerHeight - .5);
+      wm.style.setProperty('--wy', (-7 + x * 16).toFixed(1) + 'deg');
+      wm.style.setProperty('--wx', (5 - y * 12).toFixed(1) + 'deg');
+    }, { passive: true });
+  }
+
   /* ---------- particle network (covers the whole page, scrolls with it) ---------- */
   var cv = $('#bg');
   if (cv && cv.getContext) {
@@ -83,14 +123,14 @@
       }
       for (var k = 0; k < V.length; k++) {
         var p = V[k];
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fillStyle = 'rgba(140,220,255,.8)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fillStyle = TH.dot; ctx.fill();
         for (var j = k + 1; j < V.length; j++) {
           var q = V[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
-          if (d < 14400) { ctx.strokeStyle = 'rgba(90,160,255,' + (0.26 * (1 - d / 14400)).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+          if (d < 14400) { ctx.strokeStyle = 'rgba(' + TH.b + ',' + (0.26 * (1 - d / 14400)).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
         }
         if (fine && mx > 0) {
           var ex = p.x - mx, ey = p.y - my, ed = ex * ex + ey * ey;
-          if (ed < 19600) { ctx.strokeStyle = 'rgba(34,229,208,' + (0.45 * (1 - ed / 19600)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mx, my); ctx.stroke(); }
+          if (ed < 19600) { ctx.strokeStyle = 'rgba(' + TH.a + ',' + (0.45 * (1 - ed / 19600)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mx, my); ctx.stroke(); }
         }
       }
       if (running && !reduce) requestAnimationFrame(frame);

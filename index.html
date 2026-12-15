@@ -7,8 +7,10 @@
 <meta name="description" content="Zevikia Lab is a software studio. We build mobile apps, websites and automation tools for clients around the world, and publish SpeakTrade Hub, an AI voice trade journal.">
 <meta name="theme-color" content="#050816">
 <script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -29,7 +31,8 @@
 <main class="wrap">
   <div class="hero">
     <div>
-      <span class="eyebrow">Software studio</span>
+      <div class="wordmark" aria-label="Zevikia Lab"><span class="wm1">ZEVIKIA</span><span class="wm2">LAB</span></div>
+      <span class="eyebrow"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle class="o" cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="10" ry="10"/><ellipse cx="12" cy="12" rx="10" ry="10"/><ellipse cx="12" cy="12" rx="10" ry="10"/><path class="lat" d="M2.5 8.5h19M2.5 15.5h19"/><circle class="dot" cx="17" cy="7" r="1.6"/></svg>Software studio · Worldwide</span>
       <h1>Ideas into <span class="g">working software.</span></h1>
       <p class="sub">We build <span class="typed" data-typed="mobile apps|websites|automation tools|voice features">mobile apps</span></p>
       <p class="lead">Zevikia Lab is a software studio. We build mobile apps, websites and automation tools for clients around the world, and we also publish our own apps.</p>
@@ -41,7 +44,39 @@
 
     <div class="orbit" aria-hidden="true">
       <div class="ring r3"></div><div class="ring r2"></div><div class="ring r1"></div>
-      <div class="core"></div>
+      <div class="hud"><i></i><i></i><i></i><i></i></div>
+      <svg class="bust" viewBox="0 0 400 440">
+        <defs>
+          <linearGradient id="bmt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a8bd0"/><stop offset=".5" stop-color="#2d3a86"/><stop offset="1" stop-color="#121850"/></linearGradient>
+          <linearGradient id="bmh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3c0f5"/><stop offset=".42" stop-color="#5566b4"/><stop offset="1" stop-color="#1a2262"/></linearGradient>
+          <linearGradient id="bvs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1440"/><stop offset="1" stop-color="#040821"/></linearGradient>
+          <linearGradient id="bear" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c39bff"/><stop offset="1" stop-color="#5b3bd6"/></linearGradient>
+          <radialGradient id="beye"><stop offset="0" stop-color="#f0fffd"/><stop offset=".4" stop-color="#4ff0d0"/><stop offset="1" stop-color="#079a8c"/></radialGradient>
+          <filter id="bglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <clipPath id="bclip"><rect x="138" y="124" width="124" height="66" rx="30"/></clipPath>
+        </defs>
+        <path d="M104 160 C104 38 296 38 296 160" stroke="url(#bear)" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <rect x="170" y="258" width="60" height="70" rx="14" fill="#171e5a"/>
+        <path d="M176 280h48M176 294h48M176 308h48" stroke="#4452c0" stroke-width="3" stroke-linecap="round"/>
+        <path d="M14 440 C22 352 104 322 158 314 L242 314 C296 322 378 352 386 440 Z" fill="url(#bmt)" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+        <path d="M120 340 C150 326 170 324 200 324 C230 324 250 326 280 340" stroke="rgba(255,255,255,.2)" stroke-width="2" fill="none"/>
+        <path d="M44 432 C56 380 112 350 166 342" stroke="#22e5d0" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#bglow)" opacity=".9"/>
+        <path d="M356 432 C344 380 288 350 234 342" stroke="#22e5d0" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#bglow)" opacity=".9"/>
+        <circle cx="200" cy="394" r="27" fill="#0a1136" stroke="#22e5d0" stroke-width="3"/>
+        <circle class="spin" cx="200" cy="394" r="36" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-dasharray="7 9"/>
+        <circle class="pulse" cx="200" cy="394" r="12" fill="url(#beye)" filter="url(#bglow)"/>
+        <path d="M120 142 C120 74 160 38 200 38 C240 38 280 74 280 142 L280 202 C280 246 245 284 200 284 C155 284 120 246 120 202 Z" fill="url(#bmh)" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+        <path d="M150 92 C172 62 228 62 250 92 C228 78 172 78 150 92Z" fill="#fff" opacity=".4"/>
+        <circle cx="112" cy="178" r="31" fill="url(#bear)" stroke="rgba(255,255,255,.4)" stroke-width="2"/><circle cx="112" cy="178" r="18" fill="#0a1136"/><circle class="pulse" cx="112" cy="178" r="9" fill="#4ff0d0" filter="url(#bglow)"/>
+        <circle cx="288" cy="178" r="31" fill="url(#bear)" stroke="rgba(255,255,255,.4)" stroke-width="2"/><circle cx="288" cy="178" r="18" fill="#0a1136"/><circle class="pulse" cx="288" cy="178" r="9" fill="#4ff0d0" filter="url(#bglow)"/>
+        <rect x="138" y="124" width="124" height="66" rx="30" fill="url(#bvs)" stroke="#4ff0d0" stroke-opacity=".6" stroke-width="2"/>
+        <g clip-path="url(#bclip)"><rect class="scan" x="138" y="124" width="12" height="66" fill="#4ff0d0" opacity=".28"/></g>
+        <g class="eyes"><rect x="160" y="148" width="32" height="17" rx="8.5" fill="url(#beye)" filter="url(#bglow)"/><rect x="208" y="148" width="32" height="17" rx="8.5" fill="url(#beye)" filter="url(#bglow)"/></g>
+        <circle cx="200" cy="104" r="5" fill="#ffd37a" filter="url(#bglow)"/>
+        <path d="M148 222 L176 240 M252 222 L224 240" stroke="#4ff0d0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        <g class="eq" fill="#4ff0d0"><rect x="178" y="252" width="5" height="14" rx="2.5"/><rect x="188" y="248" width="5" height="22" rx="2.5"/><rect x="198" y="252" width="5" height="14" rx="2.5"/><rect x="208" y="248" width="5" height="22" rx="2.5"/><rect x="218" y="252" width="5" height="14" rx="2.5"/></g>
+      </svg>
+      <span class="glyph g1">AI</span><span class="glyph g2">&lt;/&gt;</span><span class="glyph g3">01</span><span class="glyph g4">{ }</span>
       <div class="chip3d a"><i><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></i>Mobile apps</div>
       <div class="chip3d b"><i><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18"/></svg></i>Websites</div>
       <div class="chip3d c"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></i>Automation</div>
@@ -58,28 +93,34 @@
       <div class="flip">
         <svg viewBox="0 -18 120 178" aria-hidden="true">
           <defs>
-            <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bccaff"/></linearGradient>
-            <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2470"/><stop offset="1" stop-color="#0c1140"/></linearGradient>
+            <linearGradient id="rhead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cdd7ff"/><stop offset="1" stop-color="#93a6f2"/></linearGradient>
+            <linearGradient id="rbody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b184ff"/><stop offset=".55" stop-color="#5b6dff"/><stop offset="1" stop-color="#2a56d8"/></linearGradient>
+            <linearGradient id="rlimb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f7ff"/><stop offset="1" stop-color="#9aaaf0"/></linearGradient>
+            <linearGradient id="rfoot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b184ff"/><stop offset="1" stop-color="#5230c8"/></linearGradient>
+            <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2470"/><stop offset="1" stop-color="#080d32"/></linearGradient>
+            <radialGradient id="reye"><stop offset="0" stop-color="#f0fffd"/><stop offset=".45" stop-color="#4ff0d0"/><stop offset="1" stop-color="#0aa89a"/></radialGradient>
           </defs>
-          <ellipse cx="60" cy="155" rx="32" ry="5" fill="rgba(0,0,0,.4)"/>
-          <g class="legL"><rect x="38" y="108" width="16" height="36" rx="8" fill="#9db0ff"/><rect x="33" y="140" width="27" height="13" rx="6.5" fill="#8b5cf6"/></g>
-          <g class="legR"><rect x="66" y="108" width="16" height="36" rx="8" fill="#9db0ff"/><rect x="60" y="140" width="27" height="13" rx="6.5" fill="#8b5cf6"/></g>
+          <ellipse cx="60" cy="155" rx="34" ry="5" fill="rgba(0,0,0,.45)"/>
+          <g class="legL"><rect x="37" y="104" width="18" height="40" rx="9" fill="url(#rlimb)"/><circle cx="46" cy="121" r="6.5" fill="#ffb23f" stroke="#fff" stroke-opacity=".6"/><rect x="31" y="138" width="30" height="14" rx="7" fill="url(#rfoot)"/></g>
+          <g class="legR"><rect x="65" y="104" width="18" height="40" rx="9" fill="url(#rlimb)"/><circle cx="74" cy="121" r="6.5" fill="#ffb23f" stroke="#fff" stroke-opacity=".6"/><rect x="59" y="138" width="30" height="14" rx="7" fill="url(#rfoot)"/></g>
           <g class="bob">
-            <g class="armL"><rect x="17" y="70" width="13" height="40" rx="6.5" fill="#cfd8ff"/><circle cx="23.5" cy="112" r="8" fill="#8b5cf6"/></g>
-            <rect x="30" y="62" width="60" height="54" rx="19" fill="url(#rb)"/>
-            <rect x="40" y="73" width="40" height="28" rx="9" fill="url(#rv)"/>
-            <circle cx="50" cy="87" r="4" fill="#4ff0d0"/><circle cx="60" cy="87" r="4" fill="#ffd37a"/><circle cx="70" cy="87" r="4" fill="#ff7a8e"/>
-            <rect x="46" y="106" width="28" height="5" rx="2.5" fill="#8b5cf6" opacity=".55"/>
-            <g class="armR"><rect x="90" y="70" width="13" height="40" rx="6.5" fill="#cfd8ff"/><circle cx="96.5" cy="112" r="8" fill="#8b5cf6"/></g>
-            <rect x="18" y="26" width="10" height="22" rx="5" fill="#8b5cf6"/><rect x="92" y="26" width="10" height="22" rx="5" fill="#8b5cf6"/>
-            <rect x="26" y="8" width="68" height="55" rx="23" fill="url(#rb)"/>
-            <rect x="34" y="19" width="52" height="32" rx="14" fill="url(#rv)"/>
-            <ellipse class="eye" cx="48" cy="33" rx="6" ry="7" fill="#4ff0d0"/>
-            <ellipse class="eye" cx="72" cy="33" rx="6" ry="7" fill="#4ff0d0"/>
-            <circle cx="50" cy="31" r="2" fill="#fff"/><circle cx="74" cy="31" r="2" fill="#fff"/>
-            <rect class="mouth" x="52" y="42" width="16" height="4" rx="2" fill="#4ff0d0"/>
-            <path d="M60 8 V-4" stroke="#cfd8ff" stroke-width="4" stroke-linecap="round"/>
-            <circle class="ant" cx="60" cy="-8" r="7" fill="#ffb23f"/>
+            <g class="armL"><rect x="15" y="70" width="14" height="40" rx="7" fill="url(#rlimb)"/><circle cx="22" cy="74" r="7" fill="#ffb23f" stroke="#fff" stroke-opacity=".6"/><circle cx="22" cy="113" r="8.5" fill="url(#rfoot)"/></g>
+            <rect x="28" y="60" width="64" height="56" rx="21" fill="url(#rbody)" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+            <path d="M38 72 Q60 62 82 72" stroke="#fff" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
+            <rect x="41" y="73" width="38" height="28" rx="10" fill="url(#rv)" stroke="#4ff0d0" stroke-opacity=".55"/>
+            <circle class="ant" cx="60" cy="87" r="8" fill="url(#reye)"/>
+            <circle cx="47" cy="92" r="2.4" fill="#ffd37a"/><circle cx="73" cy="92" r="2.4" fill="#ff7a8e"/>
+            <rect x="34" y="104" width="52" height="7" rx="3.5" fill="#ffb23f"/>
+            <g class="armR"><rect x="91" y="70" width="14" height="40" rx="7" fill="url(#rlimb)"/><circle cx="98" cy="74" r="7" fill="#ffb23f" stroke="#fff" stroke-opacity=".6"/><circle cx="98" cy="113" r="8.5" fill="url(#rfoot)"/></g>
+            <rect x="13" y="24" width="13" height="28" rx="6.5" fill="url(#rfoot)"/><rect x="94" y="24" width="13" height="28" rx="6.5" fill="url(#rfoot)"/>
+            <rect x="24" y="6" width="72" height="57" rx="25" fill="url(#rhead)" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+            <rect x="32" y="18" width="56" height="35" rx="16" fill="url(#rv)" stroke="#4ff0d0" stroke-opacity=".6"/>
+            <ellipse class="eye" cx="47" cy="34" rx="6.8" ry="7.8" fill="url(#reye)"/>
+            <ellipse class="eye" cx="73" cy="34" rx="6.8" ry="7.8" fill="url(#reye)"/>
+            <circle cx="49" cy="31.5" r="2.2" fill="#fff"/><circle cx="75" cy="31.5" r="2.2" fill="#fff"/>
+            <rect class="mouth" x="51" y="43" width="18" height="4" rx="2" fill="#4ff0d0"/>
+            <path d="M60 6 V-5" stroke="#cdd7ff" stroke-width="4" stroke-linecap="round"/>
+            <circle class="ant" cx="60" cy="-9" r="7.5" fill="#ffb23f"/>
           </g>
         </svg>
       </div>
@@ -113,6 +154,7 @@
     </div>
   </section>
 
+  <svg class="circuit rv" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 H260 l18 -14 h70 l18 14 H620 l18 14 h70 l18 -14 H1000"/><circle cx="278" cy="6" r="3"/><circle cx="696" cy="34" r="3"/></svg>
   <section class="s" id="process">
     <p class="kicker rv">How we work</p>
     <h2 class="rv">From a rough idea to a live product</h2>
@@ -130,7 +172,7 @@
     <div class="showcase rv">
       <div>
         <span class="eyebrow">Android app</span>
-        <h3>SpeakTrade Hub: AI Voice Trade Journal</h3>
+        <h3>SpeakTrade Hub: <span class="ai">AI</span> Voice Trade Journal</h3>
         <div class="wavebars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <p>Say your trade out loud and the app writes it into your journal. Your voice is understood on your own phone by an offline speech model, so recordings are never uploaded.</p>
         <ul class="chips">
@@ -167,6 +209,7 @@
     </ul>
   </section>
 
+  <svg class="circuit rv" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 H260 l18 -14 h70 l18 14 H620 l18 14 h70 l18 -14 H1000"/><circle cx="278" cy="6" r="3"/><circle cx="696" cy="34" r="3"/></svg>
   <section class="s" id="faq">
     <p class="kicker rv">Questions</p>
     <h2 class="rv">Frequently asked</h2>
@@ -203,6 +246,5 @@ window.ZEE_LINES = [
 ];
 </script>
 <script src="/assets/site.js" defer></script>
-<script type="module" src="/assets/robot3d.js"></script>
 </body>
 </html>
