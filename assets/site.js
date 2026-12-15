@@ -54,40 +54,54 @@
     window.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; glow.style.transform = 'translate(' + mx + 'px,' + my + 'px)'; }, { passive: true });
   }
 
-  /* ---------- particle network ---------- */
+  /* ---------- particle network (covers the whole page, scrolls with it) ---------- */
   var cv = $('#bg');
   if (cv && cv.getContext) {
-    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5), P = [], running = true;
+    var ctx = cv.getContext('2d'), W = 0, H = 0, DH = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5), P = [], running = true, sy = 0;
     function size() {
       W = window.innerWidth; H = window.innerHeight;
+      DH = Math.max(document.documentElement.scrollHeight, H);
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(70, Math.max(26, W * H / 21000)));
+      var n = Math.round(Math.min(320, Math.max(34, W * DH / 20000)));
       P = [];
-      for (var i = 0; i < n; i++) P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .6 });
+      for (var i = 0; i < n; i++) P.push({ x: Math.random() * W, y: Math.random() * DH, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .7 });
     }
     function frame() {
+      sy = window.scrollY || 0;
       ctx.clearRect(0, 0, W, H);
+      var V = [];
       for (var i = 0; i < P.length; i++) {
         var a = P[i];
         if (!reduce) {
           a.x += a.vx; a.y += a.vy;
           if (a.x < 0 || a.x > W) a.vx *= -1;
-          if (a.y < 0 || a.y > H) a.vy *= -1;
+          if (a.y < 0 || a.y > DH) a.vy *= -1;
         }
-        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.2832); ctx.fillStyle = 'rgba(140,220,255,.75)'; ctx.fill();
-        for (var j = i + 1; j < P.length; j++) {
-          var b = P[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
-          if (d < 14400) { ctx.strokeStyle = 'rgba(90,160,255,' + (0.22 * (1 - d / 14400)).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        var py = a.y - sy;
+        if (py < -130 || py > H + 130) continue;
+        V.push({ x: a.x, y: py, r: a.r });
+      }
+      for (var k = 0; k < V.length; k++) {
+        var p = V[k];
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fillStyle = 'rgba(140,220,255,.8)'; ctx.fill();
+        for (var j = k + 1; j < V.length; j++) {
+          var q = V[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
+          if (d < 14400) { ctx.strokeStyle = 'rgba(90,160,255,' + (0.26 * (1 - d / 14400)).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
         }
         if (fine && mx > 0) {
-          var ex = a.x - mx, ey = a.y - my, ed = ex * ex + ey * ey;
-          if (ed < 19600) { ctx.strokeStyle = 'rgba(34,229,208,' + (0.4 * (1 - ed / 19600)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke(); }
+          var ex = p.x - mx, ey = p.y - my, ed = ex * ex + ey * ey;
+          if (ed < 19600) { ctx.strokeStyle = 'rgba(34,229,208,' + (0.45 * (1 - ed / 19600)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mx, my); ctx.stroke(); }
         }
       }
       if (running && !reduce) requestAnimationFrame(frame);
     }
     size(); frame();
-    window.addEventListener('resize', function () { size(); if (reduce) frame(); });
+    var rs = null;
+    function again() { clearTimeout(rs); rs = setTimeout(function () { size(); if (reduce) frame(); }, 200); }
+    window.addEventListener('resize', again);
+    window.addEventListener('load', again);
+    if (window.ResizeObserver) new ResizeObserver(again).observe(document.body);
+    if (reduce) window.addEventListener('scroll', frame, { passive: true });
     document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running && !reduce) requestAnimationFrame(frame); });
   }
 
