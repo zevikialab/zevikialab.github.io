@@ -5,73 +5,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SpeakTrade Hub | AI Voice Trade Journal by Zevikia Lab</title>
 <meta name="description" content="SpeakTrade Hub is an Android trade and profit-and-loss journal you fill in by speaking. Offline speech recognition on your own phone, several accounts, expiry alarms and backup.">
-<meta name="theme-color" content="#18206b">
+<meta name="theme-color" content="#050816">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<div class="top">
-  <header><div class="wrap">
-    <a class="brand" href="/"><span class="logo">Z</span>Zevikia Lab</a>
-    <nav><a href="/">Home</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#support">Support</a></nav>
-  </div></header>
+<div class="aurora" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
 
-  <div class="wrap hero">
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><span class="logo">Z</span>Zevikia Lab</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="#features">Features</a>
+    <a href="#privacy">Privacy</a>
+    <a class="cta-n" href="#support">Support</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
     <div>
       <span class="eyebrow">Android app</span>
-      <h1>SpeakTrade Hub</h1>
+      <h1>SpeakTrade <span class="g">Hub</span></h1>
       <p class="sub">AI Voice Trade Journal</p>
       <p class="lead">Speak your trade and your profit or loss, and the app writes it into your journal. The speech recognition runs on your own phone, so your voice recordings are never uploaded.</p>
       <span class="badge">Coming soon to Google Play</span>
     </div>
-    <div class="art"><img src="/assets/phone.svg" width="520" height="460" alt="A phone with a microphone button, a sound wave and a journal list" style="width:100%;max-width:440px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 18px 34px rgba(0,0,0,.35));"></div>
+    <div class="phone" aria-hidden="true" style="margin:0 auto;">
+      <div class="mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></div>
+      <div class="wavebars" style="height:56px;margin:0 0 4px;"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="row"><i></i><b></b><u></u></div>
+      <div class="row l"><i></i><b style="max-width:48%"></b><u></u></div>
+      <div class="row"><i></i><b style="max-width:66%"></b><u></u></div>
+    </div>
   </div>
-  <svg class="wave" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 L0 14 C240 34 480 0 720 14 C960 28 1200 4 1440 14 L1440 34z"/></svg>
-</div>
 
-<main class="wrap">
   <section class="s">
-    <p class="kicker">How it works</p>
-    <h2>Speak, check, done</h2>
-    <div class="example">&ldquo;Bought Nifty twenty-four thousand five hundred call, fifty quantity at one hundred and twenty.&rdquo;</div>
-    <div class="steps">
-      <div class="step"><h3>Say it</h3><p>Tap the microphone and speak the way you normally talk about a trade.</p></div>
-      <div class="step"><h3>Check and confirm</h3><p>The app shows what it understood. Fix a value if needed, then tap Confirm to save it.</p></div>
-      <div class="step"><h3>Review it</h3><p>See your profit and loss by day, and look at analytics over time.</p></div>
+    <p class="kicker rv">How it works</p>
+    <h2 class="rv">Speak, check, done</h2>
+    <div class="example rv">&ldquo;Bought Nifty twenty-four thousand five hundred call, fifty quantity at one hundred and twenty.&rdquo;</div>
+    <div class="flow">
+      <div class="st rv"><h3>Say it</h3><p>Tap the microphone and speak the way you normally talk about a trade.</p></div>
+      <div class="st rv"><h3>Check and confirm</h3><p>The app shows what it understood. Fix a value if needed, then tap Confirm to save it.</p></div>
+      <div class="st rv"><h3>Review it</h3><p>See your profit and loss by day, and look at analytics over time.</p></div>
     </div>
   </section>
 
   <section class="s" id="features">
-    <p class="kicker">Features</p>
-    <h2>Everything a simple journal needs</h2>
+    <p class="kicker rv">Features</p>
+    <h2 class="rv">Everything a simple journal needs</h2>
     <div class="grid">
-      <div class="card c1"><div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></div><h3>Voice entry</h3><p>Record trades and profit or loss by speaking. Works in English with an offline speech model that runs on the device.</p></div>
-      <div class="card c2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L19 8"/></svg></div><h3>Profit &amp; loss</h3><p>A clear view of your results by day, so you can see how a session or a month went.</p></div>
-      <div class="card c3"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></div><h3>Analytics</h3><p>Look back over your trades to spot patterns in your own behaviour.</p></div>
-      <div class="card c4"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M7 6V4.5h10V6M3 11h18"/></svg></div><h3>Several accounts</h3><p>Keep separate accounts with their own capital, and ask by voice for the status of one or all of them.</p></div>
-      <div class="card c5"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg></div><h3>Alarms</h3><p>Expiry alarms and daily discipline reminders that ring even when the app is closed, with a master switch to turn them off.</p></div>
-      <div class="card c6"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg></div><h3>Backup and restore</h3><p>Save your journal to a file that you control and restore it when you change phones.</p></div>
+      <div class="card c1 rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></div><h3>Voice entry</h3><p>Record trades and profit or loss by speaking. Works in English with an offline speech model that runs on the device.</p></div>
+      <div class="card c2 rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L19 8"/></svg></div><h3>Profit &amp; loss</h3><p>A clear view of your results by day, so you can see how a session or a month went.</p></div>
+      <div class="card c3 rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></div><h3>Analytics</h3><p>Look back over your trades to spot patterns in your own behaviour.</p></div>
+      <div class="card c4 rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M7 6V4.5h10V6M3 11h18"/></svg></div><h3>Several accounts</h3><p>Keep separate accounts with their own capital, and ask by voice for the status of one or all of them.</p></div>
+      <div class="card c5 rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg></div><h3>Alarms</h3><p>Expiry alarms and daily discipline reminders that ring even when the app is closed, with a master switch to turn them off.</p></div>
+      <div class="card c6 rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg></div><h3>Backup and restore</h3><p>Save your journal to a file that you control and restore it when you change phones.</p></div>
     </div>
   </section>
 
   <section class="s" id="privacy">
-    <p class="kicker">Privacy</p>
-    <h2>Your data stays with you</h2>
+    <p class="kicker rv">Privacy</p>
+    <h2 class="rv">Your data stays with you</h2>
     <div class="grid">
-      <div class="card c2"><h3 style="margin-top:0">Offline speech</h3><p>Your voice is turned into text on the phone itself. Recordings are not sent to any server.</p></div>
-      <div class="card c1"><h3 style="margin-top:0">Journal on your device</h3><p>Your trades are stored on your phone. Backups go to a file you choose.</p></div>
+      <div class="card c2 rv"><h3 style="margin-top:0">Offline speech</h3><p>Your voice is turned into text on the phone itself. Recordings are not sent to any server.</p></div>
+      <div class="card c1 rv"><h3 style="margin-top:0">Journal on your device</h3><p>Your trades are stored on your phone. Backups go to a file you choose.</p></div>
     </div>
-    <p style="margin:16px 0 0;color:var(--muted);">Full details are in the <a href="/privacy/">Privacy Policy</a>.</p>
+    <p class="rv" style="margin:18px 0 0;color:var(--muted);">Full details are in the <a href="/privacy/">Privacy Policy</a>.</p>
   </section>
 
   <section class="s">
-    <p class="kicker">Please note</p>
-    <div class="note">
+    <p class="kicker rv">Please note</p>
+    <div class="note rv">
       <p style="margin:0 0 8px;"><strong>SpeakTrade Hub is a record-keeping tool.</strong> It does not give investment advice, does not recommend any trade, and does not place trades or connect to your broker.</p>
       <p style="margin:0;">Trading involves risk. Any figures shown are only what you entered yourself. SpeakTrade Hub is not affiliated with any broker or stock exchange.</p>
     </div>
   </section>
 
-  <div class="cta" id="support">
+  <div class="cta rv" id="support">
     <h2>Questions or ideas for the app?</h2>
     <p>Write to us and we will reply by email.</p>
     <a class="mail" href="mailto:support@zevikialab.com">support@zevikialab.com</a>
@@ -82,5 +95,6 @@
 <footer><div class="wrap">
   <span>&copy; 2026 Zevikia Lab. All rights reserved.</span> &middot; <a href="/">Home</a> &middot; <a href="/privacy/">Privacy Policy</a>
 </div></footer>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
