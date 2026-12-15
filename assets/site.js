@@ -61,13 +61,15 @@
     ['Emerald', '4,18,13',  '52,235,140', '20,170,130', '40,120,220', -40,  '#34eb8c'],
     ['Royal',   '12,6,26',  '200,130,255','130,90,255', '255,100,200', 60,  '#c882ff'],
     ['Sunset',  '20,8,10',  '255,178,63', '255,92,138', '190,60,200',  150, '#ffb23f'],
-    ['Crimson', '22,6,10',  '255,110,110','255,70,90',  '255,160,60',  170, '#ff6e6e']
+    ['Crimson', '22,6,10',  '255,110,110','255,70,90',  '255,160,60',  170, '#ff6e6e'],
+    ['White',   '244,247,255','0,150,165','45,90,230',  '120,70,220',  0,   '#ffffff']
   ];
   var TH = { dot:'rgba(140,220,255,.8)', a:'34,229,208', b:'90,160,255' };
   function applyTheme(i) {
     var t = THEMES[i] || THEMES[0], r = document.documentElement.style;
     r.setProperty('--bg-rgb', t[1]); r.setProperty('--a-rgb', t[2]); r.setProperty('--b-rgb', t[3]); r.setProperty('--v-rgb', t[4]); r.setProperty('--hue', t[5] + 'deg');
-    TH.dot = 'rgba(' + t[2] + ',.85)'; TH.a = t[2]; TH.b = t[3];
+    var lt = t[0] === 'White'; document.documentElement.classList.toggle('light', lt);
+    TH.dot = lt ? 'rgba(40,75,175,.55)' : 'rgba(' + t[2] + ',.85)'; TH.a = t[2]; TH.b = t[3];
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', 'rgb(' + t[1] + ')');
     var bs = document.querySelectorAll('.themer .sw'); for (var k = 0; k < bs.length; k++) bs[k].setAttribute('aria-pressed', k === i ? 'true' : 'false');
     try { localStorage.setItem('zl_theme', String(i)); } catch (e) {}
@@ -84,13 +86,12 @@
     applyTheme(s);
   })();
 
-  /* ---------- 3D wordmark follows the pointer ---------- */
-  var wm = $('.wordmark');
-  if (wm && fine && !reduce) {
+  /* ---------- hero picture follows the pointer a little ---------- */
+  var hbg = $('.hbg');
+  if (hbg && fine && !reduce) {
     window.addEventListener('mousemove', function (e) {
       var x = (e.clientX / window.innerWidth - .5), y = (e.clientY / window.innerHeight - .5);
-      wm.style.setProperty('--wy', (-7 + x * 16).toFixed(1) + 'deg');
-      wm.style.setProperty('--wx', (5 - y * 12).toFixed(1) + 'deg');
+      hbg.querySelector('img').style.setProperty('--tx', (-x * 22).toFixed(1) + 'px'); hbg.querySelector('img').style.setProperty('--ty', (-y * 12).toFixed(1) + 'px');
     }, { passive: true });
   }
 
